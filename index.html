@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Walid — Bteghrine, Lebanon</title>
+  <meta name="description" content="Women's hair salon in Bteghrine, Metn. Cut, color, balayage, treatments and bridal hair." />
+  <meta name="format-detection" content="telephone=no,address=no,email=no" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,900&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/walid-bteghrine/css/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <span class="logo-walid">Walid</span>
+      <span class="logo-bteghrine">Bteghrine · Lebanon</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#galerie">Gallery</a></li>
+      <li><a href="#avis">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="https://wa.me/96170000000" target="_blank" rel="noopener"
+       class="nav-cta" data-magnetic>
+      Book Now
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+    <button class="mobile-close" id="mobileClose" aria-label="Close">&#x2715;</button>
+    <a href="#about"    class="mobile-link">About</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#galerie"  class="mobile-link">Gallery</a>
+    <a href="#avis"     class="mobile-link">Reviews</a>
+    <a href="#contact"  class="mobile-link">Contact</a>
+    <a href="https://wa.me/96170000000" target="_blank" rel="noopener" class="mobile-cta">
+      Book on WhatsApp
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section id="hero">
+
+    <!-- Background video -->
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline aria-hidden="true">
+        <source src="/walid-saliba/images/instagram/SnapInsta.to_AQNg9ihEPjZ4L0zeDoeNSjY3pc0SaTYoSpMWCqEMfJJPCr3Vu_7GplTTkKm_tuJv_0ICXlLgjK_1QzHxdjNt3vDTKtP3MAHFCL7MmcA.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Animated SVG blobs -->
+    <svg class="hero-blob blob-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M40,-62C52,-55,62,-44,68,-31C74,-18,76,-3,72,11C68,25,58,38,46,49C34,60,20,69,4,69C-12,69,-30,60,-44,48C-58,36,-68,21,-70,5C-72,-11,-66,-28,-55,-42C-44,-56,-28,-67,-11,-68C6,-69,28,-69,40,-62Z" />
+    </svg>
+    <svg class="hero-blob blob-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M38,-56C49,-48,57,-36,62,-22C67,-8,69,8,65,23C61,38,51,52,38,61C25,70,9,74,-8,72C-25,70,-43,62,-55,49C-67,36,-73,18,-71,1C-69,-16,-59,-32,-47,-44C-35,-56,-21,-64,-6,-63C9,-62,27,-64,38,-56Z" />
+    </svg>
+    <svg class="hero-blob blob-3" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M30,-46C40,-40,50,-33,56,-22C62,-11,64,4,60,18C56,32,46,45,34,54C22,63,8,68,-7,66C-22,64,-38,55,-50,42C-62,29,-70,12,-68,-4C-66,-20,-54,-35,-41,-44C-28,-53,-14,-56,0,-56C14,-56,20,-52,30,-46Z" />
+    </svg>
+
+    <!-- Horizontal line draw -->
+    <div class="hero-line" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+      <p class="hero-label">Salon · Bteghrine · Metn · Lebanon</p>
+
+      <h1 class="hero-heading" data-split>
+        <span class="char-line">The Art of</span>
+        <span class="char-line">Your</span>
+        <span class="char-line">Beauty</span>
+      </h1>
+
+      <a href="https://wa.me/96170000000" target="_blank" rel="noopener"
+         class="hero-cta" data-magnetic>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.51 5.828L0 24l6.336-1.496A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+        </svg>
+        <span>Book an Appointment</span>
+      </a>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       MARQUEE RIBBON
+  ═══════════════════════════════════════ -->
+  <div class="marquee-ribbon" aria-hidden="true">
+    <div class="marquee-track">
+      <span>SALON WALID</span>
+      <span class="marquee-dot">·</span>
+      <span>BTEGHRINE</span>
+      <span class="marquee-dot">·</span>
+      <span>LEBANON</span>
+      <span class="marquee-dot">·</span>
+      <span>WOMEN'S HAIR</span>
+      <span class="marquee-dot">·</span>
+      <span>COLOR &amp; BALAYAGE</span>
+      <span class="marquee-dot">·</span>
+      <span>HAIR CARE</span>
+      <span class="marquee-dot">·</span>
+      <span>BRIDAL HAIR</span>
+      <span class="marquee-dot">·</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════ -->
+  <section id="about">
+    <div class="about-grid">
+
+      <!-- Portrait with rotating ring -->
+      <div class="about-portrait-col fade-in">
+        <div class="about-portrait-wrap">
+          <img
+            src="/walid-saliba/images/instagram/walid.jpg"
+            alt="Walid, expert hairdresser in Bteghrine"
+            class="about-portrait"
+          />
+          <svg class="about-ring" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <path id="circlePath"
+                d="M 150,150 m -100,0 a 100,100 0 1,1 200,0 a 100,100 0 1,1 -200,0"
+              />
+            </defs>
+            <text class="ring-text">
+              <textPath href="#circlePath" startOffset="0%">
+                HAIR EXPERT · BTEGHRINE · SINCE 2010 · HAIR EXPERT · BTEGHRINE · SINCE 2010 ·&nbsp;
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="about-content-col">
+        <span class="section-label">001 / About</span>
+
+        <blockquote class="about-quote fade-in">
+          "Every woman deserves to feel extraordinary — which is why every cut is a personal work of art."
+        </blockquote>
+
+        <div class="about-copper-line fade-in"></div>
+
+        <p class="about-body fade-in">
+          Walid welcomes his clients in an intimate setting at the heart of Bteghrine,
+          a village nestled in the Metn. For over a decade, he has crafted bespoke hairstyles
+          that respect the nature of each head of hair and reveal the unique beauty
+          of every woman.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat fade-in">
+            <div class="stat-value">
+              <span class="stat-number" data-target="14">0</span>
+              <span class="stat-suffix">+</span>
+            </div>
+            <span class="stat-label">Years of Experience</span>
+          </div>
+          <div class="stat fade-in">
+            <div class="stat-value">
+              <span class="stat-number" data-target="2400">0</span>
+              <span class="stat-suffix">+</span>
+            </div>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat fade-in">
+            <div class="stat-value">
+              <span class="stat-number" data-target="8">0</span>
+              <span class="stat-suffix"></span>
+            </div>
+            <span class="stat-label">Awards</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════ -->
+  <section id="services">
+
+    <div class="services-header fade-in">
+      <span class="section-label light">002 / Services</span>
+      <h2 class="services-title">What We<br/>Do for You</h2>
+    </div>
+
+    <div class="services-layout">
+
+      <!-- Accordion -->
+      <div class="services-accordion">
+
+        <div class="accord-item active" data-service="coupe">
+          <button class="accord-btn">
+            <span class="accord-num">01</span>
+            <span class="accord-title">Cut &amp; Styling</span>
+            <span class="accord-arrow">&#x2192;</span>
+          </button>
+          <div class="accord-body">
+            <ul>
+              <li>Custom women's cut</li>
+              <li>Blowout &amp; Brazilian straightening</li>
+              <li>Cut + full blowout</li>
+              <li>Bangs &amp; touch-ups</li>
+              <li>Event styling</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accord-item" data-service="couleur">
+          <button class="accord-btn">
+            <span class="accord-num">02</span>
+            <span class="accord-title">Color &amp; Balayage</span>
+            <span class="accord-arrow">&#x2192;</span>
+          </button>
+          <div class="accord-body">
+            <ul>
+              <li>Natural California balayage</li>
+              <li>Permanent full color</li>
+              <li>Ombré &amp; Sombré hair</li>
+              <li>Lowlights &amp; Highlights</li>
+              <li>Color correction</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accord-item" data-service="soins">
+          <button class="accord-btn">
+            <span class="accord-num">03</span>
+            <span class="accord-title">Treatments &amp; Care</span>
+            <span class="accord-arrow">&#x2192;</span>
+          </button>
+          <div class="accord-body">
+            <ul>
+              <li>Kérastase keratin mask</li>
+              <li>Hair botox smoothing</li>
+              <li>Anti-loss treatment</li>
+              <li>L'Oréal Pro intense hydration</li>
+              <li>Redken hair reconstruction</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accord-item" data-service="mariee">
+          <button class="accord-btn">
+            <span class="accord-num">04</span>
+            <span class="accord-title">Bridal &amp; Events</span>
+            <span class="accord-arrow">&#x2192;</span>
+          </button>
+          <div class="accord-body">
+            <ul>
+              <li>Custom bridal hair</li>
+              <li>Ceremony updo</li>
+              <li>Hair trial included</li>
+              <li>Bridesmaids</li>
+              <li>Evening &amp; gala styles</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky image panel -->
+      <div class="services-image-panel">
+        <div class="service-img-slot active" data-service="coupe">
+          <img
+            src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093530.png"
+            alt="Cut and styling"
+          />
+        </div>
+        <div class="service-img-slot" data-service="couleur">
+          <img
+            src="/walid-saliba/images/instagram/frames/SnapInsta.to_AQNg9ihEPjZ4L0zeDoeNSjY3pc0SaTYoSpMWCqEMfJJPCr3Vu_7GplTTkKm_tuJv_0ICXlLgjK_1QzHxdjNt3vDTKtP3MAHFCL7MmcA-002.jpg"
+            alt="Color and balayage"
+                      />
+        </div>
+        <div class="service-img-slot" data-service="soins">
+          <img
+            src="/walid-saliba/images/instagram/frames/SnapInsta.to_AQNndE7rBXenV4J8gsAbiBlSo6w-PVFUiDBiaLH7AB2RZRWr37iqZkkBchI2tYBXNjkTXSNyLrYTVjXF18BETY9xSs3BXSfsrsj8IFo-001.jpg"
+            alt="Treatments and care"
+                      />
+        </div>
+        <div class="service-img-slot" data-service="mariee">
+          <img
+            src="/walid-saliba/images/instagram/frames/SnapInsta.to_AQP9XO-OAE_8BOoMhMqC69sSHjW-Uq_b1NhERUczUZPGD8vCzEnZW8WfQfVHUCHm-y_NbvVRL8Rv5hNM5hAWv3Gmb7nmeaB4zXGjjpU-001.jpg"
+            alt="Bridal and events"
+                      />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       GALLERY
+  ═══════════════════════════════════════ -->
+  <section id="galerie">
+
+    <div class="gallery-heading-wrap" aria-hidden="true">
+      <span class="gallery-bg-text">GALLERY</span>
+    </div>
+
+    <span class="gallery-section-label">003 / Gallery</span>
+
+    <div class="gallery-grid">
+
+      <!-- Row A: large left, stacked right -->
+      <div class="gallery-row row-a">
+        <div class="gallery-item g-large fade-in">
+          <img
+            src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002538.png"
+            alt="Balayage"
+                      />
+          <div class="gallery-overlay"><span>Balayage</span></div>
+        </div>
+        <div class="gallery-col-stack">
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002625.png"
+              alt="Coupe Femme"
+                          />
+            <div class="gallery-overlay"><span>Women's Cut</span></div>
+          </div>
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002641.png"
+              alt="Couleur"
+                          />
+            <div class="gallery-overlay"><span>Color</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row B: stacked left, large right -->
+      <div class="gallery-row row-b">
+        <div class="gallery-col-stack">
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002647.png"
+              alt="Ombré Hair"
+                          />
+            <div class="gallery-overlay"><span>Ombré Hair</span></div>
+          </div>
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002703.png"
+              alt="Brushing"
+                          />
+            <div class="gallery-overlay"><span>Brushing</span></div>
+          </div>
+        </div>
+        <div class="gallery-item g-large fade-in">
+          <img
+            src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 002709.png"
+            alt="Highlights"
+                      />
+          <div class="gallery-overlay"><span>Highlights</span></div>
+        </div>
+      </div>
+
+      <!-- Row A again -->
+      <div class="gallery-row row-a">
+        <div class="gallery-item g-large fade-in">
+          <img
+            src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093519.png"
+            alt="Coiffure Mariée"
+          />
+          <div class="gallery-overlay"><span>Bridal Hair</span></div>
+        </div>
+        <div class="gallery-col-stack">
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093530.png"
+              alt="Soin Kératine"
+
+            />
+            <div class="gallery-overlay"><span>Keratin Treatment</span></div>
+          </div>
+          <div class="gallery-item g-small fade-in">
+            <img
+              src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093619.png"
+              alt="Chignon"
+            />
+            <div class="gallery-overlay"><span>Chignon</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       EXPERIENCE
+  ═══════════════════════════════════════ -->
+  <section id="experience">
+
+    <div class="exp-header fade-in">
+      <span class="section-label light">004 / The Experience</span>
+      <h2 class="exp-title">Three Reasons to<br/>Choose Us</h2>
+    </div>
+
+    <div class="exp-track-wrapper">
+      <div class="exp-track">
+
+        <div class="exp-panel fade-in">
+          <div class="exp-panel-img">
+            <img src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093635.png" alt="Premium hair products" />
+          </div>
+          <span class="exp-num">01</span>
+          <div class="exp-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3 class="exp-heading">Premium Products</h3>
+          <p class="exp-body">
+            Carefully selected products from the finest hair care houses
+            — L'Oréal Professional, Kérastase, Redken.
+            Your hair deserves nothing less than the best.
+          </p>
+        </div>
+
+        <div class="exp-panel fade-in">
+          <div class="exp-panel-img">
+            <img src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 093646.png" alt="Personalised consultation" />
+          </div>
+          <span class="exp-num">02</span>
+          <div class="exp-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <h3 class="exp-heading">Personalised Consultation</h3>
+          <p class="exp-body">
+            Every visit begins with a complete diagnosis of your hair.
+            The ideal cut is born from understanding your lifestyle,
+            your face shape, and your desires.
+          </p>
+        </div>
+
+        <div class="exp-panel fade-in">
+          <div class="exp-panel-img">
+            <img src="/walid-saliba/images/instagram/screenshots/Screenshot 2026-03-09 094020.png" alt="Relaxing atmosphere" />
+          </div>
+          <span class="exp-num">03</span>
+          <div class="exp-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L8 8H3l4 4-1.5 6L12 15l6.5 3L17 12l4-4h-5z"/>
+            </svg>
+          </div>
+          <h3 class="exp-heading">A Relaxing Atmosphere</h3>
+          <p class="exp-body">
+            Salon Walid is a haven of serenity in the heart of the Lebanese mountains —
+            natural light, botanical aromas, and the warmth of a truly
+            heartfelt welcome.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       REVIEWS
+  ═══════════════════════════════════════ -->
+  <section id="avis">
+
+    <div class="reviews-header">
+      <span class="section-label">005 / Reviews</span>
+      <h2 class="reviews-heading fade-in">What Our Clients<br/>Say</h2>
+    </div>
+
+    <div class="reviews-masonry">
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          Walid transformed my damaged hair into silky, beautiful locks after just one
+          botox treatment. I won't go anywhere else.
+        </p>
+        <cite class="review-author">— Nadia K., Bteghrine</cite>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          For my wedding, Walid created the updo of my dreams. He understood my
+          vision from the first consultation and exceeded all my expectations.
+          Every guest noticed — and asked for his number.
+        </p>
+        <cite class="review-author">— Sara M., Achrafieh</cite>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          The most natural balayage I've ever had. It looks like the sun
+          did it itself.
+        </p>
+        <cite class="review-author">— Rima T., Jounieh</cite>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          Stunning setting, warm welcome, and always impeccable results.
+          It's my essential monthly ritual.
+        </p>
+        <cite class="review-author">— Hana B., Bikfaya</cite>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          I tried several salons in Beirut before finding Walid.
+          Now I make the trip from Mar Mikhael — it's worth every kilometre.
+          His hands are magical, his patience endless.
+        </p>
+        <cite class="review-author">— Joelle R., Beyrouth</cite>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="review-quote-mark">&ldquo;</span>
+        <p class="review-text">
+          A cut that lasts for weeks effortlessly. He truly understands
+          the structure of every hair.
+        </p>
+        <cite class="review-author">— Maya S., Metn</cite>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-grid">
+
+      <!-- Left: dark -->
+      <div class="contact-left">
+        <span class="section-label">006 / Contact</span>
+        <h2 class="contact-heading">Book an<br/>Appointment</h2>
+
+        <a href="https://wa.me/96170000000" target="_blank" rel="noopener"
+           class="contact-cta" data-magnetic>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.549 4.099 1.51 5.828L0 24l6.336-1.496A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <span class="detail-label">Address</span>
+            <span class="detail-value">Bteghrine, Metn, Lebanon</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="detail-label">Hours</span>
+            <span class="detail-value">
+              Tuesday – Saturday : 9am – 7pm<br/>
+              Sunday : 9am – 2pm<br/>
+              Monday : Closed
+            </span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="detail-label">Instagram</span>
+            <span class="detail-value">@salonwalidsaliba_official</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: light -->
+      <div class="contact-right">
+        <div class="contact-right-tagline fade-in">
+          <p class="contact-tagline">Exceptional care<br/>at the heart of the mountain.</p>
+        </div>
+        <div class="contact-map-placeholder fade-in">
+          <div id="salon-map"></div>
+        </div>
+        <div class="contact-social fade-in">
+          <svg class="leaf-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 4 13c0-5 7-11 7-11s7 6 7 11a7 7 0 0 1-7 7z"/>
+            <path d="M11 13v7"/>
+          </svg>
+          <a href="https://instagram.com/salonwalidsaliba_official" target="_blank" rel="noopener" class="instagram-handle">
+            @salonwalidsaliba_official
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">Walid · Bteghrine</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#galerie">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Salon Walid. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/walid-bteghrine/js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function() {
+      const map = L.map('salon-map', { zoomControl: true, scrollWheelZoom: false })
+        .setView([33.9289, 35.7450], 15);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const icon = L.divIcon({
+        className: '',
+        html: '<div style="width:14px;height:14px;background:#B87B62;border-radius:50%;border:3px solid #F6F2EB;box-shadow:0 2px 8px rgba(0,0,0,0.3)"></div>',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7],
+      });
+
+      L.marker([33.9289, 35.7450], { icon })
+        .addTo(map)
+        .bindPopup('<strong style="font-family:serif">Salon Walid</strong><br/>Bteghrine, Metn');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.env
+screenshots/
+temporary screenshots/
+*.mjs
+package.json
+package-lock.json
